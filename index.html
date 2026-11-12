@@ -38,6 +38,18 @@
   .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
   .card p { margin: 0; color: var(--muted); font-size: .98rem; }
   footer { border-top: 1px solid var(--line); margin-top: 24px; padding: 28px 0 56px; color: var(--muted); font-size: .95rem; text-align: center; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 0 0 8px; }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-weight: 600; text-decoration: none; }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .small { font-size: .92rem; color: var(--muted); }
+  .get h2 { text-align: center; font-size: 1.9rem; letter-spacing: -.02em; margin: 0 0 6px; }
+  .get .lead { margin-bottom: 22px; text-align: center; }
+  .get .card .buttons { justify-content: flex-start; margin: 12px 0 4px; }
+  .get .card p + p { margin-top: 8px; }
+  .num { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 8px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .9rem; }
+  details { margin-top: 8px; }
+  summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: .95rem; }
   @media (max-width: 800px) {
     .feature, .feature.flip { grid-template-columns: 1fr; gap: 22px; }
     .feature.flip .copy { order: 0; }
@@ -52,6 +64,11 @@
     <img class="icon" src="icon.png" alt="DeskNest icon">
     <h1>A tidy, glass desktop for Windows</h1>
     <p class="lead">DeskNest sorts the icons on your desktop into translucent, blurred <strong>fences</strong>, files new things for you, and keeps your layout safe in your own Google Drive.</p>
+    <div class="buttons">
+      <a class="btn primary" href="https://update-gate.update-gate.workers.dev/v1/desknest/download">Download for Windows</a>
+      <a class="btn" href="#get">Buy · ₹1,499</a>
+    </div>
+    <p class="small">Free for 3 days · Windows 10 or 11</p>
     <div class="hero-shot"><img class="shot" src="img/settings-look.jpg" alt="DeskNest settings with a glass look" width="1308" height="903"></div>
   </div>
 </header>
@@ -110,6 +127,33 @@
       <p>The tray menu groups everything by what it does: search, peek, create, arrange pages, undo, snapshots. Pages and arrangements open as their own glass panels.</p>
     </div>
     <div class="narrow"><img class="shot" src="img/tray-menu.jpg" alt="The DeskNest tray menu" width="374" height="848" loading="lazy"></div>
+  </section>
+
+  <section class="get" id="get">
+    <h2>Try it free, then buy</h2>
+    <p class="lead">Free for 3 days. Then <strong>₹1,499, one time, for your PC</strong>, with updates included.</p>
+    <div class="grid3">
+      <div class="card">
+        <h3><span class="num">1</span>Download and try it</h3>
+        <p>Run the download: DeskNest installs itself, no admin rights needed.</p>
+        <div class="buttons"><a class="btn primary" href="https://update-gate.update-gate.workers.dev/v1/desknest/download">Download for Windows</a></div>
+        <details>
+          <summary>"Windows protected your PC"?</summary>
+          <p>Click <strong>More info</strong>, then <strong>Run anyway</strong>. Windows says this about new apps from small makers.</p>
+        </details>
+      </div>
+      <div class="card">
+        <h3><span class="num">2</span>Buy</h3>
+        <p>Easiest from inside DeskNest: <strong>Settings → Licence → Buy now</strong> opens the secure payment page (UPI, cards or net banking) with your PC's code filled in.</p>
+        <div class="buttons"><a class="btn" href="https://rzp.io/rzp/d7GOGu4S">Buy now · ₹1,499</a></div>
+        <p class="small">On this page, type your PC's code yourself (DeskNest: Settings → Licence). Or pay by UPI to <strong>kogantiaditya1@ybl</strong> and message us your code and the payment reference.</p>
+      </div>
+      <div class="card">
+        <h3><span class="num">3</span>Enter your key</h3>
+        <p>We send your licence key by WhatsApp or email, usually within a few hours. Paste it into <strong>Settings → Licence</strong>. From then on, updates arrive by themselves.</p>
+        <p class="small">Questions? WhatsApp <strong>80561 15865</strong> or <a href="mailto:kogantiaditya1990@gmail.com">kogantiaditya1990@gmail.com</a></p>
+      </div>
+    </div>
   </section>
 
   <section>

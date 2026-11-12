@@ -23,7 +23,7 @@
 <main>
   <p><a href="./">← DeskNest</a></p>
   <h1>DeskNest privacy policy</h1>
-  <p class="updated">Last updated: 29 October 2026</p>
+  <p class="updated">Last updated: 12 November 2026</p>
 
   <p>DeskNest is a desktop organiser for Windows. It runs on your own PC. This page explains what it stores, and what happens to your data if you choose to sign in with Google.</p>
 
@@ -31,7 +31,15 @@
   <p>DeskNest keeps its settings, your fences, rules, notes and snapshots in a folder on your PC (<code>%APPDATA%\DeskNest</code>). The developer does not run any server that receives this information, and DeskNest does not include analytics, advertising or tracking.</p>
 
   <h2>Checking for updates</h2>
-  <p>Once a day DeskNest downloads a small file (<code>update.json</code>) from this website, which is hosted by GitHub Pages, to learn whether a newer version is out. Like any web request, it reaches the host with your IP address and the DeskNest version number. Nothing else is sent, and no information about you or your files is included. You can turn this off in Settings › About. DeskNest only installs an update after you click <strong>Update</strong>, and it checks the download against a checksum first.</p>
+  <p>Once a day a licensed copy of DeskNest asks our small update server (hosted by Cloudflare) whether a newer version is out. So that only buyers get updates, that request <strong>shows your licence key</strong>, which holds the name you gave when you bought it and your PC's code, not your PC's identity. Nothing else about you or your files is sent, and the server doesn't store the key. You can turn the daily check off in Settings › About. DeskNest only installs an update after you click <strong>Update</strong>, and it checks the download against a signature and a checksum first.</p>
+  <p>About once an hour DeskNest also downloads the public list of withdrawn licence keys from the same server. That request sends nothing about you. Like any website, the server's host may keep short-lived technical logs such as your internet address.</p>
+
+  <h2>Buying a licence</h2>
+  <p>DeskNest shows a short <strong>PC code</strong> (for example <code>7F3K-92XQ</code>), made from a one-way scramble of your PC's ID, so the ID itself can't be worked out from it. We keep the details below only to make your licence key, to help you with it later, and to withdraw a key that was shared or refunded. They're used for nothing else, and never shared or sold. To have them removed, email us.</p>
+  <ul>
+    <li><strong>On the payment page:</strong> payments are handled by <strong>Razorpay</strong>. Your card, UPI or bank details go to Razorpay, under <a href="https://razorpay.com/privacy/">Razorpay's own privacy policy</a>; we never see them. The page asks for your name, email, phone number and PC code. Razorpay passes those, with the amount, how you paid and the payment's reference, to our small order server (run on Cloudflare), so we can make your key.</li>
+    <li><strong>Paying by UPI directly:</strong> you send us your PC code with your name, your contact (WhatsApp or email) and your payment reference. The payment goes through your own UPI app.</li>
+  </ul>
 
   <h2>If you sign in with Google</h2>
   <p>Signing in is optional. It lets DeskNest save its daily backup to your own Google Drive.</p>
@@ -59,7 +67,7 @@
   <p>DeskNest is not directed at children and does not knowingly collect information from anyone.</p>
 
   <h2>Changes and contact</h2>
-  <p>If this policy changes, the new version will be published on this page with a new date. Questions can be asked by opening an issue at
+  <p>If this policy changes, the new version will be published on this page with a new date. For questions, or to have your purchase details removed, email <a href="mailto:kogantiaditya1990@gmail.com">kogantiaditya1990@gmail.com</a> or open an issue at
   <a href="https://github.com/kogantiaditya1990/desknest-site/issues">github.com/kogantiaditya1990/desknest-site/issues</a>.</p>
 </main>
 </body>
