@@ -1,180 +1,169 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DeskNest: a tidy, glass desktop for Windows</title>
-<meta name="description" content="DeskNest sorts the icons on your Windows desktop into translucent, blurred fences, files new things for you, and backs your layout up to your own Google Drive.">
-<link rel="icon" href="icon.png">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DeskNest: A tidy, glass desktop for Windows</title>
+<meta name="description" content="DeskNest sorts the icons on your desktop into translucent, blurred fences, files new things for you, and keeps your layout safe in your own Google Drive." />
+<meta name="theme-color" content="#07070c" />
+<meta property="og:title" content="DeskNest: A tidy, glass desktop for Windows" />
+<meta property="og:description" content="DeskNest sorts the icons on your desktop into translucent, blurred fences, files new things for you, and keeps your layout safe in your own Google Drive." />
+<link rel="icon" href="icon.png" />
 <style>
-  :root { --bg: #f4f6fb; --card: #ffffff; --ink: #1b1e28; --muted: #5b6275; --accent: #5b4cf0; --line: #e2e6f0; --shadow: 0 18px 50px rgba(40, 50, 110, .18); }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #12131a; --card: #1b1d27; --ink: #f1f3f9; --muted: #a2a8bb; --accent: #9a95ff; --line: #2b2e3d; --shadow: 0 18px 50px rgba(0, 0, 0, .5); }
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 "Segoe UI", system-ui, sans-serif; }
-  a { color: var(--accent); }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
-  header.hero { position: relative; overflow: hidden; padding: 72px 0 56px; text-align: center; }
-  header.hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 520px; z-index: -1;
-    background: radial-gradient(40% 60% at 20% 30%, rgba(91, 76, 240, .28), transparent 70%), radial-gradient(40% 60% at 80% 20%, rgba(22, 196, 232, .26), transparent 70%); filter: blur(10px); }
-  .icon { width: 104px; height: 104px; border-radius: 24px; box-shadow: var(--shadow); }
-  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.1; margin: 22px 0 12px; letter-spacing: -.03em; }
-  .lead { max-width: 640px; margin: 0 auto 28px; color: var(--muted); font-size: 1.2rem; }
-  .hero-shot { margin-top: 36px; }
-  .shot { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--card); }
-  section { padding: 44px 0; }
-  .feature { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: center; }
-  .feature.flip { grid-template-columns: 1.25fr 1fr; }
-  .feature.flip .copy { order: 2; }
-  .feature h2 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 10px; letter-spacing: -.02em; }
-  .feature p { color: var(--muted); margin: 0 0 12px; }
-  .feature ul { color: var(--muted); padding-left: 1.2em; margin: 0; }
-  .feature li { margin: 4px 0; }
-  .narrow { max-width: 380px; margin: 0 auto; }
-  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
-  .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
-  .card p { margin: 0; color: var(--muted); font-size: .98rem; }
-  footer { border-top: 1px solid var(--line); margin-top: 24px; padding: 28px 0 56px; color: var(--muted); font-size: .95rem; text-align: center; }
-  .buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 0 0 8px; }
-  .btn { display: inline-block; padding: 12px 22px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-weight: 600; text-decoration: none; }
-  .btn:hover { border-color: var(--accent); }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .small { font-size: .92rem; color: var(--muted); }
-  .get h2 { text-align: center; font-size: 1.9rem; letter-spacing: -.02em; margin: 0 0 6px; }
-  .get .lead { margin-bottom: 22px; text-align: center; }
-  .get .card .buttons { justify-content: flex-start; margin: 12px 0 4px; }
-  .get .card p + p { margin-top: 8px; }
-  .num { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 8px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .9rem; }
-  details { margin-top: 8px; }
-  summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: .95rem; }
-  @media (max-width: 800px) {
-    .feature, .feature.flip { grid-template-columns: 1fr; gap: 22px; }
-    .feature.flip .copy { order: 0; }
-    .grid3 { grid-template-columns: 1fr; }
-    header.hero { padding-top: 48px; }
-  }
+		:root { --bg:#07070c; --panel:#101018; --panel-2:#15151f; --fg:#f4f4f8; --muted:#9b9bb0; --line:rgba(255,255,255,.08);
+			--accent:#9a95ff; --accent-2:#e195ff; --on-accent:#0b0b10; --ok:#34d399; --radius:18px; color-scheme:dark; }
+		* { box-sizing:border-box; }
+		html { scroll-behavior:smooth; }
+		body { margin:0; background:var(--bg); color:var(--fg); font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,-apple-system,sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+		a { color:var(--accent); }
+		.wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+		nav { position:sticky; top:0; z-index:10; backdrop-filter:blur(14px); background:rgba(7,7,12,.7); border-bottom:1px solid var(--line); }
+		nav .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; gap:16px; }
+		.logo { display:flex; align-items:center; gap:10px; font-weight:700; font-size:19px; text-decoration:none; color:var(--fg); }
+		.logo img { width:30px; height:30px; border-radius:8px; }
+		nav .links { display:flex; gap:26px; font-size:14.5px; }
+		nav .links a { text-decoration:none; color:var(--muted); }
+		nav .links a:hover { color:var(--fg); }
+		.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:none; border-radius:999px; padding:11px 20px; font:inherit; font-weight:650; font-size:15px; cursor:pointer; text-decoration:none; transition:transform .15s ease, filter .15s ease; }
+		.btn:hover { filter:brightness(1.1); } .btn:active { transform:scale(.97); }
+		.btn.primary { background:var(--accent); color:var(--on-accent); box-shadow:0 8px 30px rgba(154,149,255,.35); }
+		.btn.ghost { background:rgba(255,255,255,.06); color:var(--fg); border:1px solid var(--line); }
+		.btn.small { padding:8px 16px; font-size:14px; }
+		.btn svg { width:18px; height:18px; flex:none; }
+		.hero { position:relative; padding:70px 0 50px; text-align:center; }
+		.glow { position:absolute; inset:-200px 0 auto; height:700px; background:radial-gradient(600px 300px at 50% 30%, rgba(154,149,255,.28), transparent 70%), radial-gradient(500px 260px at 70% 45%, rgba(225,149,255,.16), transparent 70%); pointer-events:none; }
+		.hero .wrap { position:relative; }
+		.app-icon { width:96px; height:96px; border-radius:24px; box-shadow:0 18px 50px rgba(0,0,0,.5), 0 0 0 1px var(--line); }
+		.eyebrow { display:inline-flex; gap:8px; align-items:center; font-size:13px; color:var(--muted); border:1px solid var(--line); background:rgba(255,255,255,.03); padding:6px 14px; border-radius:999px; margin-top:20px; }
+		h1 { font-size:clamp(36px,5.6vw,66px); line-height:1.06; letter-spacing:-.035em; margin:20px auto 18px; max-width:900px; font-weight:750; background:linear-gradient(92deg,#fff,var(--accent) 70%,var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+		.sub { font-size:clamp(17px,2vw,20px); color:var(--muted); max-width:700px; margin:0 auto 30px; }
+		.cta { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+		.cta-note { color:var(--muted); font-size:13.5px; margin-top:14px; }
+		section { padding:80px 0; }
+		h2 { font-size:clamp(28px,3.6vw,42px); letter-spacing:-.025em; line-height:1.1; margin:0 0 14px; }
+		.lead { color:var(--muted); font-size:18px; max-width:700px; margin:0 0 34px; }
+		.center { text-align:center; } .center .lead { margin-left:auto; margin-right:auto; }
+		.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:26px; }
+		.tile { background:linear-gradient(180deg,var(--panel-2),var(--panel)); border:1px solid var(--line); border-radius:var(--radius); padding:24px; border-top:2px solid var(--accent); }
+		.tile h3 { margin:0 0 6px; font-size:17px; }
+		.tile p { margin:0; color:var(--muted); font-size:15px; }
+		.tile.plain p { color:#cfcfe0; }
+		.know { list-style:none; padding:0; margin:20px 0 0; display:grid; gap:12px; max-width:860px; }
+		.know li { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 18px; color:#cfcfe0; font-size:15.5px; }
+		.shots { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:30px; }
+		.shots figure, .demos figure { margin:0; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:12px; }
+		.shots img, .demos video { display:block; width:100%; height:auto; border-radius:10px; background:#000; }
+		.shots figcaption, .demos figcaption { color:var(--muted); font-size:14px; margin:10px 4px 2px; }
+		.demos { display:grid; grid-template-columns:minmax(0,1.8fr) minmax(0,1fr); gap:16px; align-items:start; }
+		.panel { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:30px 32px; border-top:2px solid var(--accent); }
+		.panel p { color:var(--muted); font-size:17px; margin:0; }
+		.plans { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; max-width:860px; margin:0 auto; text-align:left; }
+		.plan { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:26px; display:flex; flex-direction:column; }
+		.plan.hl { border-color:rgba(154,149,255,.6); box-shadow:0 0 0 1px rgba(154,149,255,.3), 0 20px 60px rgba(154,149,255,.12); }
+		.plan h3 { margin:0; font-size:18px; }
+		.price { font-size:34px; font-weight:750; margin:10px 0 2px; letter-spacing:-.02em; }
+		.price small { font-size:15px; color:var(--muted); font-weight:500; }
+		.muted { color:var(--muted); }
+		.plan ul { list-style:none; padding:0; margin:16px 0 22px; display:grid; gap:9px; color:#cfcfe0; font-size:15px; flex:1; }
+		.plan li::before { content:"✓"; color:var(--ok); margin-right:9px; font-weight:700; }
+		.plan .btn { width:100%; }
+		.note { color:var(--muted); font-size:13.5px; margin-top:18px; text-align:center; }
+		.get { background:radial-gradient(500px 220px at 50% 0%, rgba(154,149,255,.25), transparent 70%), var(--panel); border:1px solid var(--line); border-radius:28px; padding:56px 28px; }
+		.get h2, .get > .lead { text-align:center; } .get > .lead { margin:0 auto 36px; }
+		.steps { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; counter-reset:step; text-align:left; }
+		.step { background:rgba(0,0,0,.25); border:1px solid var(--line); border-radius:var(--radius); padding:22px; counter-increment:step; min-width:0; }
+		.step::before { content:counter(step); display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:rgba(154,149,255,.22); color:var(--accent); font-weight:700; margin-bottom:12px; }
+		.step h3 { margin:0 0 8px; font-size:17px; }
+		.step h3 .num { display:none; }
+		.step p { margin:0 0 10px; color:var(--muted); font-size:15px; }
+		.step p.small, .step p.muted { font-size:14px; }
+		.step .buttons { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0; }
+		.step .buttons .btn { width:100%; }
+		.step details { border-bottom:none; padding:6px 0 0; }
+		.step summary { font-size:14.5px; }
+		.step b { color:var(--fg); }
+		.get .cta { margin-top:32px; }
+		.small-print { color:var(--muted); font-size:13.5px; text-align:center; margin:22px auto 0; max-width:760px; }
+		details { border-bottom:1px solid var(--line); padding:18px 0; }
+		summary { cursor:pointer; font-weight:650; font-size:17px; list-style:none; display:flex; justify-content:space-between; gap:16px; }
+		summary::-webkit-details-marker { display:none; }
+		summary::after { content:"+"; color:var(--muted); font-size:22px; line-height:1; }
+		details[open] summary::after { content:"–"; }
+		details p { color:var(--muted); margin:10px 0 0; }
+		footer { border-top:1px solid var(--line); padding:34px 0 50px; color:var(--muted); font-size:14px; }
+		footer .wrap { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+		footer a { text-decoration:none; color:var(--muted); } footer a:hover { color:var(--fg); }
+		.ask { position:fixed; right:18px; bottom:18px; z-index:20; display:inline-flex; align-items:center; gap:8px; padding:12px 18px; border-radius:999px; background:#25d366; color:#06210f; font-weight:700; text-decoration:none; box-shadow:0 10px 30px rgba(0,0,0,.45); }
+		.ask:hover { filter:brightness(1.08); }
+		@media (max-width:980px) { .steps { grid-template-columns:1fr; } }
+		@media (max-width:860px) { nav .links { display:none; } .grid, .plans, .shots, .demos { grid-template-columns:1fr; } section { padding:60px 0; } .wrap { padding:0 16px; } .ask span { display:none; } .ask { padding:14px; } }
+		@media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } html { scroll-behavior:auto; } }
 </style>
 </head>
 <body>
+<nav>
+	<div class="wrap">
+		<a class="logo" href="#"><img src="icon.png" alt="" />DeskNest</a>
+		<div class="links"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#get">How to buy</a><a href="#faq">FAQ</a></div>
+		<a class="btn primary small" href="https://update-gate.update-gate.workers.dev/v1/desknest/download" rel="noopener">Download</a>
+	</div>
+</nav>
+
 <header class="hero">
-  <div class="wrap">
-    <img class="icon" src="icon.png" alt="DeskNest icon">
-    <h1>A tidy, glass desktop for Windows</h1>
-    <p class="lead">DeskNest sorts the icons on your desktop into translucent, blurred <strong>fences</strong>, files new things for you, and keeps your layout safe in your own Google Drive.</p>
-    <div class="buttons">
-      <a class="btn primary" href="https://update-gate.update-gate.workers.dev/v1/desknest/download">Download for Windows</a>
-      <a class="btn" href="#get">Buy · ₹1,499</a>
-    </div>
-    <p class="small">Free for 3 days · Windows 10 or 11</p>
-    <div class="hero-shot"><img class="shot" src="img/settings-look.jpg" alt="DeskNest settings with a glass look" width="1308" height="903"></div>
-  </div>
+	<div class="glow"></div>
+	<div class="wrap">
+		<img class="app-icon" src="icon.png" alt="DeskNest" width="96" height="96" />
+		<div><span class="eyebrow">Windows · 3-day free trial</span></div>
+		<h1>A tidy, glass desktop for Windows</h1>
+		<p class="sub">DeskNest sorts the icons on your desktop into translucent, blurred fences, files new things for you, and keeps your layout safe in your own Google Drive.</p>
+		<div class="cta"><a class="btn primary" href="https://update-gate.update-gate.workers.dev/v1/desknest/download" rel="noopener">Download for Windows</a><a class="btn ghost" href="#get">Buy now · ₹1,499</a><a class="btn ghost" href="https://wa.me/918056115865" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.6-.3z"/></svg>Ask on WhatsApp</a></div>
+		<div class="cta-note">Windows 10 and 11 · 3-day free trial · No account, no admin rights</div>
+	</div>
 </header>
 
-<main class="wrap">
-  <section class="feature">
-    <div class="copy">
-      <h2>Fences that look like glass</h2>
-      <p>A fence is a calm panel that holds a group of icons. The desktop blurs through it, lit by a soft rim of light, and it fades away when you switch pages.</p>
-      <ul>
-        <li>Draw a fence by right-dragging on the desktop</li>
-        <li>Drag icons between fences, roll them up, or make tabs</li>
-        <li>Pick any colour, with a real colour picker</li>
-      </ul>
-    </div>
-    <img class="shot" src="img/tour-fences.jpg" alt="Fences holding grouped icons" width="884" height="658" loading="lazy">
-  </section>
+<section id="features"><div class="wrap"><h2>What it does</h2><div class="grid"><div class="tile"><h3>Fences that look like glass</h3><p>A fence is a calm panel that holds a group of icons. The desktop blurs through it, lit by a soft rim of light. Draw one by right-dragging on the desktop, drag icons between fences, roll them up or make tabs.</p></div><div class="tile"><h3>Sorting that does the work</h3><p>Rules file new items by what they are: screenshots, invoices and receipts, big files, installers. Every automatic move comes with an Undo button, and what's already on the desktop is filed straight away.</p></div><div class="tile"><h3>Find anything in a moment</h3><p>Press a hotkey to search every fence, folder portal and note. Open the result, show it in Explorer, or jump to the fence it lives in.</p></div><div class="tile"><h3>Backed up, and easy to bring back</h3><p>Sign in with Google and DeskNest saves your whole layout once a day to your own Drive, seeing only the files it saves itself. Or back up to any folder you choose. On a new PC, sign in and restore.</p></div><div class="tile"><h3>Always one click away</h3><p>The tray menu groups everything by what it does: search, peek, create, arrange pages, undo, snapshots.</p></div><div class="tile"><h3>Made for Windows 10 and 11</h3><p>No admin rights needed. Works with high-contrast themes and screen readers, and with several monitors.</p></div></div><div class="shots">
+<figure><img src="img/tour-fences.jpg" alt="Fences holding grouped icons" loading="lazy"><figcaption>Fences holding grouped icons</figcaption></figure>
+<figure><img src="img/settings-rules.jpg" alt="Smart rule suggestions" loading="lazy"><figcaption>Ready-made sorting rules</figcaption></figure>
+<figure><img src="img/tour-search.jpg" alt="Search results for the word invoice" loading="lazy"><figcaption>Search across fences and notes</figcaption></figure>
+<figure><img src="img/settings-backup.jpg" alt="Backup settings with Google sign-in" loading="lazy"><figcaption>Backup to your own Google Drive</figcaption></figure>
+</div></div></section>
 
-  <section class="feature flip">
-    <div class="copy">
-      <h2>Sorting that does the work</h2>
-      <p>Rules file new items by what they are. Add ready-made ones in one click: screenshots, invoices and receipts, big files, installers.</p>
-      <ul>
-        <li>Rules can put icons in a fence or move files to a folder or an archive</li>
-        <li>Every automatic move comes with an <strong>Undo</strong> button</li>
-        <li>What's already on the desktop is filed straight away</li>
-      </ul>
-    </div>
-    <img class="shot" src="img/settings-rules.jpg" alt="Smart rule suggestions" width="1308" height="903" loading="lazy">
-  </section>
+<section style="padding-top:0"><div class="wrap"><h2>Private by design.</h2><div class="panel"><p>Everything stays on your PC unless you sign in to back up to your own Google Drive. No accounts, no ads, no tracking. Read the <a href="privacy.html">privacy policy</a>.</p></div></div></section>
 
-  <section class="feature">
-    <div class="copy">
-      <h2>Find anything in a moment</h2>
-      <p>Press a hotkey to search every fence, folder portal and note. Open the result, show it in Explorer, or jump to the fence it lives in.</p>
-    </div>
-    <img class="shot" src="img/tour-search.jpg" alt="Search results for the word invoice" width="884" height="658" loading="lazy">
-  </section>
+<section id="pricing" style="padding-top:0">
+	<div class="wrap center">
+		<h2>Simple pricing.</h2>
+		<p class="lead">No subscription and no account. Pay once, by UPI, card or net banking.</p>
+		<div class="plans"><div class="plan"><h3>Free trial</h3><div class="price">₹0 <small>3 days</small></div><span class="muted">Full app, no card</span><ul><li>Every feature unlocked</li><li>No account</li><li>No admin rights needed</li></ul><a class="btn ghost" href="https://update-gate.update-gate.workers.dev/v1/desknest/download" rel="noopener">Download</a></div><div class="plan hl"><h3>Licence</h3><div class="price">₹1,499 <small>once, per PC</small></div><span class="muted">Updates included</span><ul><li>Everything in the trial</li><li>Updates are offered inside the app</li><li>The key works on one PC</li><li>Pay by UPI, card or net banking</li></ul><a class="btn primary" href="#get">How to buy</a></div></div>
+	</div>
+</section>
 
-  <section class="feature flip">
-    <div class="copy">
-      <h2>Backed up, and easy to bring back</h2>
-      <p>Sign in with Google and DeskNest saves a backup of your whole layout once a day to your own Drive. On a new PC, sign in and restore.</p>
-      <ul>
-        <li>No extra app to install</li>
-        <li>DeskNest only sees the backup files it saves itself, never the rest of your Drive</li>
-        <li>Or back up to any folder you choose</li>
-      </ul>
-    </div>
-    <img class="shot" src="img/settings-backup.jpg" alt="Backup settings with Google sign-in" width="1308" height="903" loading="lazy">
-  </section>
+<section id="get" style="padding-top:0">
+	<div class="wrap">
+		<div class="get">
+			<h2>Get DeskNest.</h2>
+			<p class="lead">Free to try for 3 days. Then it's <b>₹1,499, one time, per PC</b>, with updates included.</p>
+			<div class="steps"><div class="step"><h3>Download and try it</h3><div class="buttons"><a class="btn primary" href="https://update-gate.update-gate.workers.dev/v1/desknest/download" rel="noopener">Download for Windows</a></div><p class="small muted">Windows 10 or 11, no admin rights needed.</p><details><summary>Installing: what the warnings mean</summary><p>Run the download and follow the steps. If it says "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b>. Windows says this about new apps from small makers. Then open DeskNest: your free trial starts by itself.</p></details></div><div class="step"><h3>Buy</h3><p>Easiest from inside the app: open its <b>Licence</b> page and choose <b>Buy now</b>. It opens the secure payment page (UPI, cards or net banking) with your PC's code filled in.</p><p class="small muted">On this page, type your name and your PC's code yourself (it's in DeskNest's Licence page) and choose <b>DeskNest</b> under App. Prefer to message us first? WhatsApp <b>80561 15865</b> or email us with your PC's code.</p></div><div class="step"><h3>Enter your key</h3><p>We send your licence key by WhatsApp or email, usually within a few hours, and always within 24 hours. Paste it into the Licence page and click <b>Activate</b>. From then on, updates are offered inside the app.</p></div></div>
+			<div class="cta"><a class="btn primary" href="https://pages.razorpay.com/pl_TzGf4ykZuw3c1F/view" rel="noopener">Buy now · ₹1,499</a><a class="btn ghost" href="https://wa.me/918056115865" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.6-.3z"/></svg>Ask on WhatsApp</a><a class="btn ghost" href="mailto:kogantiaditya1990@gmail.com">Email us</a></div>
+			
+		</div>
+	</div>
+</section>
 
-  <section class="feature">
-    <div class="copy">
-      <h2>Always one click away</h2>
-      <p>The tray menu groups everything by what it does: search, peek, create, arrange pages, undo, snapshots. Pages and arrangements open as their own glass panels.</p>
-    </div>
-    <div class="narrow"><img class="shot" src="img/tray-menu.jpg" alt="The DeskNest tray menu" width="374" height="848" loading="lazy"></div>
-  </section>
-
-  <section class="get" id="get">
-    <h2>Try it free, then buy</h2>
-    <p class="lead">Free for 3 days. Then <strong>₹1,499, one time, for your PC</strong>, with updates included.</p>
-    <div class="grid3">
-      <div class="card">
-        <h3><span class="num">1</span>Download and try it</h3>
-        <p>Run the download: DeskNest installs itself, no admin rights needed.</p>
-        <div class="buttons"><a class="btn primary" href="https://update-gate.update-gate.workers.dev/v1/desknest/download">Download for Windows</a></div>
-        <details>
-          <summary>"Windows protected your PC"?</summary>
-          <p>Click <strong>More info</strong>, then <strong>Run anyway</strong>. Windows says this about new apps from small makers.</p>
-        </details>
-      </div>
-      <div class="card">
-        <h3><span class="num">2</span>Buy</h3>
-        <p>Easiest from inside DeskNest: <strong>Settings → Licence → Buy now</strong> opens the secure payment page (UPI, cards or net banking) with your PC's code filled in.</p>
-        <div class="buttons"><a class="btn" href="https://rzp.io/rzp/d7GOGu4S">Buy now · ₹1,499</a></div>
-        <p class="small">On this page, type your PC's code yourself (DeskNest: Settings → Licence). Or pay by UPI to <strong>kogantiaditya1@ybl</strong> and message us your code and the payment reference.</p>
-      </div>
-      <div class="card">
-        <h3><span class="num">3</span>Enter your key</h3>
-        <p>We send your licence key by WhatsApp or email, usually within a few hours, and always within 24 hours. Paste it into <strong>Settings → Licence</strong>. From then on, updates arrive by themselves.</p>
-        <p class="small">Questions? WhatsApp <strong>80561 15865</strong> or <a href="mailto:kogantiaditya1990@gmail.com">kogantiaditya1990@gmail.com</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="grid3">
-      <div class="card"><h3>Private by design</h3><p>Everything stays on your PC unless you sign in to back up to your own Google Drive. No accounts, no ads, no tracking. <a href="privacy.html">Privacy policy</a></p></div>
-      <div class="card"><h3>Made for Windows 10 and 11</h3><p>No admin rights needed. Works with high-contrast themes and screen readers, and with several monitors.</p></div>
-      <div class="card"><h3>Stays up to date</h3><p>DeskNest tells you when a newer version is out, and installs it only after you click Update.</p></div>
-    </div>
-  </section>
-</main>
+<section id="faq" style="padding-top:0">
+	<div class="wrap" style="max-width:780px">
+		<h2>Questions</h2>
+		<details><summary>Is DeskNest free to try?</summary><p>Yes. DeskNest is free to try for 3 days, with no card and no account. After the trial DeskNest goes read-only: your fences stay where they are and everything in them still opens, but you can't make, move or change fences until you buy a key. Nothing is hidden or deleted.</p></details><details><summary>Windows says “Windows protected your PC” when I run the installer.</summary><p>Windows says this about new apps from small makers. Click <b>More info</b>, then <b>Run anyway</b>. The download comes straight from our own release server.</p></details><details><summary>How do I buy a licence?</summary><p>The easiest way is from inside DeskNest: open its licence screen and choose <b>Buy now</b>; the payment page opens with your device's code filled in. You can also use the Buy button on this page and type the code yourself. You can pay by UPI, card or net banking.</p></details><details><summary>When do I get my key?</summary><p>We send your licence key by WhatsApp or email, usually within a few hours and always within 24 hours. Paste it into the app's licence screen and click <b>Activate</b>.</p></details><details><summary>Can I ask something before I buy?</summary><p>Yes. Message us on <a href="https://wa.me/918056115865" rel="noopener">WhatsApp (80561 15865)</a> or email <a href="mailto:kogantiaditya1990@gmail.com">kogantiaditya1990@gmail.com</a>. We reply within 2 working days, usually much sooner.</p></details><details><summary>I got a new PC or phone. What about my licence?</summary><p>Your key works on the device it was made for. Message us on WhatsApp with your payment reference and your new device's code, and we'll help.</p></details><details><summary>Can I get a refund?</summary><p>Yes, in the cases set out on our <a href="https://srinani-apps.pages.dev/refunds.html">Refunds page</a>, for example if your key doesn't work within 7 days of paying, or doesn't arrive within 24 hours.</p></details><details><summary>What about my privacy?</summary><p>Read the short <a href="privacy.html">privacy policy</a>. Briefly: no account, no ads and no tracking.</p></details>
+	</div>
+</section>
 
 <footer>
-  <div class="wrap">
-    DeskNest is a desktop organiser for Windows. ·
-    <a href="privacy.html">Privacy policy</a> ·
-    <a href="https://srinani-apps.pages.dev/terms.html">Terms</a> ·
-    <a href="https://srinani-apps.pages.dev/refunds.html">Refunds</a> ·
-    <a href="https://srinani-apps.pages.dev/delivery.html">Delivery</a> ·
-    <a href="https://srinani-apps.pages.dev/">All our apps</a> ·
-    <a href="https://github.com/kogantiaditya1990/desknest-site/issues">Support</a>
-  </div>
+	<div class="wrap">
+		<span>© 2026 DeskNest · SriNani Apps</span>
+		<span><a href="privacy.html">Privacy</a> · <a href="https://srinani-apps.pages.dev/terms.html">Terms</a> · <a href="https://srinani-apps.pages.dev/refunds.html">Refunds</a> · <a href="https://srinani-apps.pages.dev/delivery.html">Delivery</a> · <a href="https://srinani-apps.pages.dev/contact.html">Contact</a> · <a href="https://wa.me/918056115865" rel="noopener">WhatsApp</a> · <a href="mailto:kogantiaditya1990@gmail.com">Email</a> · <a href="https://srinani-apps.pages.dev/">All our apps</a></span>
+	</div>
 </footer>
+
+<a class="ask" href="https://wa.me/918056115865" rel="noopener" aria-label="Ask us on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.6-.3z"/></svg><span>Ask on WhatsApp</span></a>
 </body>
 </html>
